@@ -1,0 +1,32 @@
+name: End-to-End-Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cucumber-selenide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Chrome ist auf GitHub-Runner vorinstalliert; der passende
+      # ChromeDriver wird von Selenium Manager automatisch geladen.
+      - name: Cucumber-Suite gegen KoliBri ausführen
+        run: ./mvnw -B test
+
+      - name: Testberichte hochladen (bei Fehlern)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenide-berichte
+          path: |
+            target/selenide-berichte/
+            target/surefire-reports/
+          if-no-files-found: ignore

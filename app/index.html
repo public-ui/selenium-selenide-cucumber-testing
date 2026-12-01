@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Demo-Formular – KoliBri Referenzanwendung</title>
+	<link rel="stylesheet" href="./vendor/theme-default/assets/kolicons/style.css">
+	<link rel="stylesheet" href="./vendor/theme-default/assets/codicons/codicon.css">
+	<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+	<main class="seite">
+		<kol-heading _level="1" _label="Demo-Formular"></kol-heading>
+		<kol-alert _type="info" _variant="msg" _label="Hinweis">
+			Referenzformular auf Basis echter KoliBri-4.6-Komponenten (LTS). Alle Felder sind Web Components mit offenem Shadow&nbsp;DOM.
+		</kol-alert>
+
+		<section class="formular">
+			<kol-input-text id="vorname" _label="Vorname" _required></kol-input-text>
+			<kol-input-text id="nachname" _label="Nachname" _required></kol-input-text>
+			<kol-input-email id="email" _label="E-Mail"></kol-input-email>
+
+			<kol-select
+				id="auswahl"
+				_label="Auswahl"
+				_required
+				_options='[
+					{"label":"Auswahl A","value":"A"},
+					{"label":"Auswahl B","value":"B"},
+					{"label":"Auswahl C","value":"C"},
+					{"label":"Auswahl D","value":"D"},
+					{"label":"Auswahl E","value":"E"}
+				]'
+			></kol-select>
+
+			<kol-single-select
+				id="organisation"
+				_label="Organisation"
+				_options='[
+					{"label":"Organisation Eins","value":"O1"},
+					{"label":"Organisation Zwei","value":"O2"},
+					{"label":"Organisation Drei","value":"O3"}
+				]'
+			></kol-single-select>
+
+			<kol-textarea
+				id="nachricht"
+				_label="Nachricht"
+				_rows="4"
+				_hint="Freitextfeld für weitere Angaben."
+			></kol-textarea>
+
+			<kol-input-checkbox
+				id="bestaetigung"
+				_label="Demo-Bedingungen akzeptieren"
+				_required
+			></kol-input-checkbox>
+
+			<div class="aktionen">
+				<kol-button id="absenden" _label="Absenden" _variant="primary" _type="button"></kol-button>
+				<kol-button id="zuruecksetzen" _label="Zurücksetzen" _variant="secondary" _type="button"></kol-button>
+			</div>
+		</section>
+
+		<section class="statusbereich" id="statusbereich" hidden></section>
+	</main>
+
+	<script type="module" src="./app.js"></script>
+</body>
+</html>

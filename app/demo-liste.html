@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Demo-Liste – KoliBri Referenzanwendung</title>
+	<link rel="stylesheet" href="./vendor/theme-default/assets/kolicons/style.css">
+	<link rel="stylesheet" href="./vendor/theme-default/assets/codicons/codicon.css">
+	<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+	<main class="seite">
+		<kol-heading _level="1" _label="Demo-Liste"></kol-heading>
+		<kol-alert _type="info" _variant="msg" _label="Hinweis">
+			Beispielhafte Liste auf Basis von <code>kol-table-stateful</code>. Der Status in der letzten Spalte ist eine <code>kol-badge</code>-Komponente.
+		</kol-alert>
+
+		<section class="filter">
+			<kol-combobox
+				id="statusfilter"
+				_label="Statusfilter"
+				_placeholder="Status tippen oder wählen …"
+			></kol-combobox>
+			<kol-button id="filterloeschen" _label="Filter löschen" _variant="ghost" _type="button"></kol-button>
+		</section>
+
+		<section class="badges" id="statusbadges"></section>
+
+		<kol-table-stateful id="demoliste" _label="Liste der Demo-Einträge"></kol-table-stateful>
+	</main>
+
+	<script type="module" src="./liste.js"></script>
+</body>
+</html>
